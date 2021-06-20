@@ -147,6 +147,8 @@ export WORKSPACE=/home/nils/.local/share/jdt-ls
 # Sources {{{
 # source /home/nils/.oh-my-git/prompt.sh
 # source ~/.cargo/env
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+# source /home/nils/.config/broot/launcher/bash/br
 # }}}
 
 # Misc {{{
