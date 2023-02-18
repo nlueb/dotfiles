@@ -33,7 +33,12 @@ zplug "zsh-users/zsh-history-substring-search", defer:3, on:"zsh-users/zsh-synta
 
 # Settings {{{
 # Allows you to enter dirs without typing cd
-setopt autocd
+# https://zsh.sourceforge.io/Doc/Release/Options.html#Changing-Directories
+setopt AUTO_CD
+
+# Enable job control
+# https://zsh.sourceforge.io/Doc/Release/Options.html#Job-Control
+setopt MONITOR
 
 # Custom completions
 fpath+=~/.zfunc
