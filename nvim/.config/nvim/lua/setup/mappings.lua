@@ -6,6 +6,14 @@ vim.keymap.set("n", "\\", [[m'O<esc>0d$`']], { noremap = true })
 vim.keymap.set("n", "<CR>", [[m'o<esc>0d$`']], { noremap = true })
 
 vim.keymap.set("n", "<leader>dd", [[<cmd>%s/\s\+$//e<cr>]], { silent = true })
+vim.keymap.set("n", "<leader>c", function() vim.cmd.colorscheme(vim.g.colors_name) end, { desc = "Reload colorscheme" })
+
+for _, motion in ipairs({ "w", "W", "e", "E" }) do
+	vim.keymap.set({ "n", "o" }, motion, function()
+		if vim.fn.foldclosed(".") ~= -1 then vim.cmd("foldopen") end
+		return motion
+	end, { expr = true, desc = "Open closed fold, then " .. motion })
+end
 
 vim.keymap.set("n", "<C-l>", "<C-i>", { noremap = true })
 

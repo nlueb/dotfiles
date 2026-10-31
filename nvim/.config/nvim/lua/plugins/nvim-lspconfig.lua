@@ -6,6 +6,8 @@ return {
 			"saghen/blink.cmp",
 		},
 		config = function()
+			vim.lsp.inlay_hint.enable(true)
+
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("kickstart-lsp-attach", { clear = true }),
 				callback = function(event)
@@ -34,6 +36,9 @@ return {
 					map("<leader>lt", "<cmd>Trouble lsp_type_definitions focus=true<cr>", "[G]oto [T]ype Definition")
 					map("<leader>lc", "<cmd>Trouble lsp_incoming_calls focus=true<cr>", "Incoming calls")
 					map("<leader>lx", "<cmd>Trouble diagnostics focus=true<cr>", "Diagnostics")
+					map("<leader>lh", function()
+						vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+					end, "[T]oggle Inlay [H]ints")
 
 					-- -- Find references for the word under your cursor.
 					-- map('grr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
@@ -96,19 +101,6 @@ return {
 					--         end,
 					--     })
 					-- end
-
-					-- The following code creates a keymap to toggle inlay hints in your
-					-- code, if the language server you are using supports them
-					--
-					-- This may be unwanted, since they displace some of your code
-					if
-						client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf)
-					then
-						vim.lsp.inlay_hint.enable(true)
-						map("<leader>lh", function()
-							vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
-						end, "[T]oggle Inlay [H]ints")
-					end
 				end,
 			})
 
@@ -200,7 +192,9 @@ return {
 				--     cmd = { 'fvm', 'dart', 'language-server', '--protocol=lsp' },
 				-- },
 
-				clangd = {},
+				clangd = {
+					cmd = { "clangd", "--query-driver=/nix/store/*/bin/clang++" },
+				},
 				slangd = {},
 			}
 

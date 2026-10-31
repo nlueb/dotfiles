@@ -12,7 +12,6 @@ $vcsh\
 $git_branch\
 $git_commit\
 $git_state\
-$git_metrics\
 $git_status\
 ${custom.jira_ticket}\
 $hg_branch\
@@ -26,6 +25,8 @@ $time\
 $status\
 $shell\
 $character"""
+
+right_format = "$git_metrics"
 
 [custom.jira_ticket]
 command = "find-jira-ticket"
@@ -84,6 +85,9 @@ symbol = " "
 
 [elm]
 symbol = " "
+
+[git_metrics]
+disabled = false
 
 [git_branch]
 symbol = " "

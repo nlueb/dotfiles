@@ -37,7 +37,7 @@ vim.o.splitbelow = true
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '░', nbsp = '␣' }
 
-vim.opt.fillchars:append { eob = ' ', fold = ' ' }
+vim.opt.fillchars:append { eob = ' ', fold = ' ', diff = '╱' }
 
 vim.o.inccommand = 'nosplit'
 
@@ -58,7 +58,8 @@ vim.o.wrap = false
 vim.o.foldmethod = 'expr'
 vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 vim.o.foldtext = ''
-vim.o.foldlevelstart = 99
+vim.o.foldlevel = 99
+vim.o.foldclose = 'all'
 
 vim.opt.wildignore = {
     '*.o',
