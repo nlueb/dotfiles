@@ -53,11 +53,9 @@ font-family = "3270 Nerd Font"
 font-feature = "zero"
 font-feature = "ss01"
 font-feature = "ss20"
-font-size = 15
+font-size = 24
 cursor-style = block
 cursor-style-blink = false
-cursor-color = cell-foreground
-cursor-text = cell-background
 window-padding-balance = true
 window-padding-x = 10
 window-padding-y = 5
@@ -92,29 +90,29 @@ custom-shader = ./shaders/cursor_smear.glsl
 # custom-shader = ./shaders/cursor_smear_rainbow.glsl
 # custom-shader = ./shaders/cursor_blaze_tapered.glsl
 
-foreground = c9c7cd
-background = 161617
-cursor-color = e3e2e5
-cursor-text = 161617
-selection-background = 3c3b3e
-selection-foreground = e3e2e5
+foreground = b4bccb
+background = 000000
+cursor-color = ffcc00
+cursor-text = 000000
+selection-background = 14344b
+selection-foreground = b4bccb
 
 # ansi (0-7)
-palette = 0=27272a
-palette = 1=f5a191
-palette = 2=90b99f
-palette = 3=e6b99d
-palette = 4=aca1cf
-palette = 5=e29eca
-palette = 6=ea83a5
-palette = 7=c1c0d4
+palette = 0=22272f
+palette = 1=f78787
+palette = 2=c3e88d
+palette = 3=e0c285
+palette = 4=6796e6
+palette = 5=b267e6
+palette = 6=56d6d6
+palette = 7=9aa2b2
 
 # brights (8-15)
-palette = 8=353539
-palette = 9=ffae9f
-palette = 10=9dc6ac
-palette = 11=f0c5a9
-palette = 12=b9aeda
-palette = 13=ecaad6
-palette = 14=f591b2
-palette = 15=cac9dd
+palette = 8=3a404b
+palette = 9=f44747
+palette = 10=a6e22e
+palette = 11=ffcc00
+palette = 12=61afef
+palette = 13=cb6cfe
+palette = 14=97e6e6
+palette = 15=b4bccb

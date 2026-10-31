@@ -19,9 +19,15 @@ end
 -- require("vim._core.ui2").enable()
 
 require("setup.lazy")
+vim.cmd.colorscheme("dobri-next")
 
 require("setup.settings")
-require("setup.mappings")
+if vim.env.NVIM_DIFFVIEW then
+	vim.keymap.set("n", "q", "<cmd>qa<cr>")
+	vim.keymap.set("n", "<Esc>", "<cmd>qa<cr>")
+else
+	require("setup.mappings")
+end
 require("setup.autocmds")
 
 vim.cmd.packadd("nvim.undotree")

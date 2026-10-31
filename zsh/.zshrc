@@ -67,7 +67,7 @@ setopt SHARE_HISTORY
 
 # Alias {{{
 alias v='nvim'
-alias ls='eza --icons'
+alias ls='eza --icons=always'
 alias c='bat'
 # alias cp='rsync -avhW --no-compress --progress'
 alias htop="gotop"
@@ -106,8 +106,8 @@ export GOPATH=$(go env GOPATH)
 export MANPAGER='nvim +Man!'
 export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
 --color=dark
---color=fg:#363636,bg:-1,hl:#636363,fg+:#363636,bg+:-1,hl+:#C586C0
---color=info:#C586C0,prompt:#C586C0,pointer:#C586C0,marker:#D7BA7D,spinner:#C586C0
+--color=fg:#3a404b,bg:-1,hl:#8a92a3,fg+:#B4BCCB,bg+:-1,hl+:#B267E6
+--color=info:#5c6370,prompt:#B267E6,pointer:#FFCC00,marker:#E0C285,spinner:#B267E6
 --info=inline
 --prompt="󱎸 "
 --pointer=""

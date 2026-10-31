@@ -13,24 +13,24 @@ keybinds clear-defaults=true {
     pane {
         bind "," { SwitchToMode "renametab"; TabNameInput 0; }
         bind "." { SwitchToMode "renamepane"; PaneNameInput 0; }
-        bind "1" { GoToTab 1; SwitchToMode "normal"; }
-        bind "2" { GoToTab 2; SwitchToMode "normal"; }
-        bind "3" { GoToTab 3; SwitchToMode "normal"; }
-        bind "4" { GoToTab 4; SwitchToMode "normal"; }
-        bind "5" { GoToTab 5; SwitchToMode "normal"; }
-        bind "6" { GoToTab 6; SwitchToMode "normal"; }
-        bind "7" { GoToTab 7; SwitchToMode "normal"; }
-        bind "8" { GoToTab 8; SwitchToMode "normal"; }
-        bind "9" { GoToTab 9; SwitchToMode "normal"; }
+        bind "1" { SwitchToMode "normal"; GoToTab 1; }
+        bind "2" { SwitchToMode "normal"; GoToTab 2; }
+        bind "3" { SwitchToMode "normal"; GoToTab 3; }
+        bind "4" { SwitchToMode "normal"; GoToTab 4; }
+        bind "5" { SwitchToMode "normal"; GoToTab 5; }
+        bind "6" { SwitchToMode "normal"; GoToTab 6; }
+        bind "7" { SwitchToMode "normal"; GoToTab 7; }
+        bind "8" { SwitchToMode "normal"; GoToTab 8; }
+        bind "9" { SwitchToMode "normal"; GoToTab 9; }
         bind "H" { MovePane "left"; SwitchToMode "normal"; }
         bind "J" { MovePane "down"; SwitchToMode "normal"; }
         bind "K" { MovePane "up"; SwitchToMode "normal"; }
         bind "L" { MovePane "right"; SwitchToMode "normal"; }
-        bind "[" { GoToPreviousTab; SwitchToMode "normal"; }
-        bind "]" { GoToNextTab; SwitchToMode "normal"; }
+        bind "[" { SwitchToMode "normal"; GoToPreviousTab; }
+        bind "]" { SwitchToMode "normal"; GoToNextTab; }
         bind "{" { MoveTab "Left"; SwitchToMode "normal"; }
         bind "}" { MoveTab "Right"; SwitchToMode "normal"; }
-        bind "Ctrl a" { ToggleTab; SwitchToMode "normal"; }
+        bind "Ctrl a" { SwitchToMode "normal"; ToggleTab; }
         bind "a" {
             LaunchOrFocusPlugin "session-manager" {
                 floating true
@@ -42,10 +42,10 @@ keybinds clear-defaults=true {
         bind "d" { Detach; }
         bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
         bind "f" { ToggleFocusFullscreen; SwitchToMode "normal"; }
-        bind "h" { MoveFocus "left"; SwitchToMode "normal"; }
-        bind "j" { MoveFocus "down"; SwitchToMode "normal"; }
-        bind "k" { MoveFocus "up"; SwitchToMode "normal"; }
-        bind "l" { MoveFocus "right"; SwitchToMode "normal"; }
+        bind "h" { SwitchToMode "normal"; MoveFocus "left"; }
+        bind "j" { SwitchToMode "normal"; MoveFocus "down"; }
+        bind "k" { SwitchToMode "normal"; MoveFocus "up"; }
+        bind "l" { SwitchToMode "normal"; MoveFocus "right"; }
         bind "o" { SwitchToMode "scroll"; }
         bind "q" { Quit; }
         bind "r" { SwitchToMode "resize"; }
