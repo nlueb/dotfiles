@@ -67,7 +67,7 @@ setopt SHARE_HISTORY
 
 # Alias {{{
 alias v='nvim'
-alias ls='eza --icons=always'
+alias ls='eza --icons=auto'
 alias c='bat'
 # alias cp='rsync -avhW --no-compress --progress'
 alias htop="gotop"

@@ -193,7 +193,12 @@ return {
 				-- },
 
 				clangd = {
-					cmd = { "clangd", "--query-driver=/nix/store/*/bin/clang++" },
+					cmd = {
+						"clangd",
+						"--query-driver=/nix/store/*-clang-wrapper-*/bin/clang++",
+						"--background-index",
+						"--clang-tidy",
+					},
 				},
 				slangd = {},
 			}
