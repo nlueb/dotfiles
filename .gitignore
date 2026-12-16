@@ -1,25 +1,11 @@
-main.retry
-*downloadedskins*
-*dumps*
-*identities*
-*lua_sandbox*
-*downloadedmaps*
-*screenshots*
-*downloadedskins*
-*ghosts*
-*teehistorian*
-*demos*
-*maps*
-*tmp*
-tags
-ddnet-info.json
-*skins*
-ddnet-saves.txt
-*workspace*
-.luarc.json
+/result
+/result-*
+/.direnv/
 
-# ignore nvim temp files
-undo
-backup
-swap
-packer_compiled.lua
+/modules/nvim/config/undo/
+/modules/nvim/config/backup/
+/modules/nvim/config/swap/
+.luarc.json
+tags
+__pycache__/
+/modules/zellij/config/*.bak

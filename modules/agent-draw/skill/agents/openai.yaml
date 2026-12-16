@@ -1,0 +1,3 @@
+interface:
+  display_name: "Draw"
+  short_description: "Draw, browse and search illustrations in Zellij"
