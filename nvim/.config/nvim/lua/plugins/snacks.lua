@@ -1,3 +1,7 @@
+local logo = vim.fn.has("mac") == 1
+	and { path = "~/Pictures/apple-logo.png", size = "60x60" }
+	or { path = "~/Pictures/NixOS.png", size = "46x46" }
+
 return {
 	"folke/snacks.nvim",
 	priority = 1000,
@@ -16,7 +20,10 @@ return {
 			sections = {
 				{
 					section = "terminal",
-					cmd = "chafa /Users/nlueb/Pictures/apple-logo.png --format symbols --symbols vhalf --view-size 60x60 --align center; sleep .1",
+					cmd = ("chafa %s --format symbols --symbols vhalf --view-size %s --align center; sleep .1"):format(
+						vim.fn.expand(logo.path),
+						logo.size
+					),
 					height = 22,
 					padding = 0,
 					ttl = 5 * 60,
