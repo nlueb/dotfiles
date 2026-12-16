@@ -314,6 +314,8 @@ scrollback_editor "nvim"
 //
 serialize_pane_viewport true
 
+scroll_mode_sync false
+
 // Scrollback lines to serialize along with the pane viewport when serializing sessions, 0
 // defaults to the scrollback size. If this number is higher than the scrollback size, it will
 // also default to the scrollback size. This does nothing if `serialize_pane_viewport` is not true.

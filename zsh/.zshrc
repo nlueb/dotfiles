@@ -70,7 +70,7 @@ alias v='nvim'
 alias ls='eza --icons=auto'
 alias c='bat'
 # alias cp='rsync -avhW --no-compress --progress'
-alias htop="gotop"
+alias htop="btop"
 alias _='sudo'
 alias ctl='sudo systemctl'
 alias uctl='systemctl --user'

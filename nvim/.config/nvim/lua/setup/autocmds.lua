@@ -65,3 +65,12 @@ vim.api.nvim_create_autocmd('BufWinEnter', {
         vim.opt_local.foldlevel = 0
     end,
 })
+
+vim.api.nvim_create_autocmd('BufReadPost', {
+    desc = 'q quits zellij scrollback dumps',
+    group = vim.api.nvim_create_augroup('ScrollbackQuit', { clear = true }),
+    pattern = '*.dump',
+    callback = function(args)
+        vim.keymap.set('n', 'q', '<cmd>q!<cr>', { buffer = args.buf })
+    end,
+})
