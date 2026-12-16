@@ -7,5 +7,5 @@
 
   home.stateVersion = "25.11";
 
-  programs.zsh.shellAliases.nixrs = "sudo darwin-rebuild switch --flake ${dotfiles}#macbook && source /etc/zshrc";
+  programs.zsh.shellAliases.nixrs = "sudo darwin-rebuild switch --flake ${dotfiles}#macbook";
 }

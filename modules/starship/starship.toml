@@ -1,7 +1,5 @@
-# Get editor completions based on the config schema
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Inserts a blank line between shell prompts
 add_newline = true
 
 format = """
@@ -30,61 +28,33 @@ right_format = "$git_metrics"
 
 [custom.jira_ticket]
 command = "find-jira-ticket"
-when = "detect-jira-ticket"
+when = """
+command -v find-jira-ticket >/dev/null &&
+command -v detect-jira-ticket >/dev/null &&
+detect-jira-ticket
+"""
 format = "with [󰌃 $output](blue) "
 
 [custom.git_project]
 command = "print-working-git-project"
-when = "git rev-parse --is-inside-work-tree"
+require_repo = true
+when = true
 style = "#fca326"
-format = "[$output]($style) "
+format = "([$output]($style) )"
 
 [custom.git_subdir]
 command = "print-working-git-subdir"
-when = "git rev-parse --show-prefix | grep -q ."
+require_repo = true
+when = true
 style = "#4780b2"
-format = "[::](dimmed white) [$output]($style) "
+format = "([::](dimmed white) [$output]($style) )"
 
 [custom.directory]
 command = "print-working-directory"
-when = "! git rev-parse --is-inside-work-tree"
+when = "! git rev-parse --git-dir 2>/dev/null"
 symbol = " "
 style = "#4780b2"
 format = "[$symbol $output]($style) "
-
-[aws]
-disabled = true
-symbol = "  "
-
-[azure]
-disabled = true
-
-[battery]
-disabled = true
-
-[buf]
-symbol = " "
-
-[c]
-symbol = " "
-
-[conda]
-symbol = " "
-
-[dart]
-symbol = " "
-
-[directory]
-read_only = " "
-
-[docker_context]
-symbol = " "
-
-[elixir]
-symbol = " "
-
-[elm]
-symbol = " "
 
 [git_metrics]
 disabled = false
@@ -92,41 +62,11 @@ disabled = false
 [git_branch]
 symbol = " "
 
-[golang]
-symbol = " "
-
-[haskell]
-symbol = " "
-
 [hg_branch]
 symbol = " "
-
-[java]
-symbol = " "
-
-[julia]
-symbol = " "
-
-[memory_usage]
-symbol = "󰍛 "
-
-[nim]
-symbol = " "
 
 [nix_shell]
 symbol = " "
 
-[nodejs]
-symbol = " "
-
-[package]
-symbol = " "
-
 [python]
 symbol = " "
-
-[spack]
-symbol = "󰏗 "
-
-[rust]
-symbol = " "

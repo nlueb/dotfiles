@@ -6,6 +6,9 @@
   home.packages = with pkgs; [
     wev
     fuzzel
+    swaylock
+    playerctl
+    orca
     mako
     swaybg
     grim

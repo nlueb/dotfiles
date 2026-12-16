@@ -84,6 +84,8 @@ in
 
     settings = {
       core.editor = "nvim";
+      init.defaultBranch = "main";
+      pull.rebase = true;
       push.autoSetupRemote = true;
       rerere.enabled = true;
       commit.verbose = true;

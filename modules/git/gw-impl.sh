@@ -30,45 +30,50 @@ worktree_for_branch() {
   '
 }
 
-ensure_remote_tracking() {
-  local branch="$1"
+branch_choices() {
+  git for-each-ref --sort=refname --format='%(committerdate:unix) %(refname) %(symref)' refs/heads refs/remotes |
+    awk '
+      $3 != "" { next }
+      sub(/^refs\/heads\//, "", $2) {
+        seen[$2] = 1
+        print $1 "\t" $2
+        next
+      }
+      sub(/^refs\/remotes\//, "", $2) {
+        remote = substr($2, 1, index($2, "/") - 1)
+        branch = substr($2, length(remote) + 2)
+        if (!(branch in seen)) print $1 "\t" branch "\t" remote
+      }
+    ' | sort -rn | cut -f2-
+}
 
-  if ! git show-ref --verify --quiet "refs/heads/$branch"; then
-    return
-  fi
-  if ! git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
-    return
-  fi
+ensure_remote_tracking() {
+  local branch="$1" upstream
   if [[ -n "$(git for-each-ref --format='%(upstream)' "refs/heads/$branch")" ]]; then
     return
   fi
 
-  git branch --set-upstream-to="origin/$branch" "$branch" >&2
+  upstream="$(git for-each-ref --format='%(refname)' "refs/remotes/*/$branch")"
+  if [[ -n "$upstream" && "$upstream" != *$'\n'* ]]; then
+    git branch --set-upstream-to="$upstream" "$branch" >&2
+  fi
 }
 
 cmd_switch() {
-  local root branch path
+  local root selection branch remote path
   root="$(repo_root)"
+  selection="$(branch_choices | pick --prompt='switch> ')" || die "no branch selected"
+  IFS=$'\t' read -r branch remote <<< "$selection"
 
-  # Newest committerdate first; dedupe keeps that newest entry per branch.
-  # lstrip=3 drops refs/remotes/<remote>/; origin/HEAD becomes HEAD.
-  branch="$(
-    {
-      git for-each-ref --format='%(committerdate:unix) %(refname:short)' refs/heads
-      git for-each-ref --format='%(committerdate:unix) %(refname:lstrip=3)' refs/remotes
-    } | sort -rn | awk '$2 != "HEAD" && !seen[$2]++ { print $2 }' \
-      | pick --prompt='switch> '
-  )" || die "no branch selected"
-
-  ensure_remote_tracking "$branch"
-
-  path="$(worktree_for_branch "$branch")"
-  if [[ -z "$path" ]]; then
+  if [[ -n "$remote" ]]; then
     path="$root/$branch"
-    if git show-ref --verify --quiet "refs/heads/$branch"; then
+    git worktree add --track -b "$branch" "$path" "refs/remotes/$remote/$branch" >&2
+  else
+    ensure_remote_tracking "$branch"
+    path="$(worktree_for_branch "$branch")"
+    if [[ -z "$path" ]]; then
+      path="$root/$branch"
       git worktree add "$path" "$branch" >&2
-    else
-      git worktree add --track -b "$branch" "$path" "origin/$branch" >&2
     fi
   fi
 

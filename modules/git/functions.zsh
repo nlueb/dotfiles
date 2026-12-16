@@ -30,6 +30,16 @@ _gdrow() {
     "$2" "+$a" "-$d" "${(l:g::■:)e}" "${(l:r::■:)e}" $((10 - g - r)) ""
 }
 
+_gds_default_base() {
+  local ref
+  for ref in refs/remotes/origin/HEAD "$(git config --get init.defaultBranch)" main master; do
+    [[ -n "$ref" ]] || continue
+    git rev-parse --verify --quiet "$ref^{commit}" && return
+  done
+  print -u2 "No default branch found. Use gds <base>."
+  return 1
+}
+
 gds() {
   local base e workingIcon='' branchIcon='' totalIcon=''
   if [[ $OSTYPE == darwin* ]]; then
@@ -37,7 +47,9 @@ gds() {
     branchIcon=''
     totalIcon=''
   fi
-  base=$(git merge-base "${1:-main}" HEAD) || return
+  local target="${1:-}"
+  [[ -n "$target" ]] || target=$(_gds_default_base) || return
+  base=$(git merge-base "$target" HEAD) || return
   echo
   _gdrow "$workingIcon" working HEAD
   _gdrow "$branchIcon" branch $base HEAD

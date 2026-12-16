@@ -32,10 +32,5 @@
     bubblewrap
   ];
 
-  programs.zsh.shellAliases.nixrs = "sudo nixos-rebuild switch --flake ${dotfiles}#nixos && source /etc/zshrc";
-
-  programs.git.settings = {
-    init.defaultBranch = "main";
-    pull.rebase = true;
-  };
+  programs.zsh.shellAliases.nixrs = "sudo nixos-rebuild switch --flake ${dotfiles}#nixos";
 }
