@@ -38,6 +38,18 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "normal"
         }
+        bind "b" {
+            SwitchToMode "normal"
+            Run "agent-draw" "--browse" {
+                background true
+            }
+        }
+        bind "B" {
+            SwitchToMode "normal"
+            Run "agent-draw" "--history" {
+                background true
+            }
+        }
         bind "c" { NewTab; SwitchToMode "normal"; }
         bind "d" { Detach; }
         bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
@@ -47,6 +59,12 @@ keybinds clear-defaults=true {
         bind "k" { SwitchToMode "normal"; MoveFocus "up"; }
         bind "l" { SwitchToMode "normal"; MoveFocus "right"; }
         bind "o" { SwitchToMode "scroll"; }
+        bind "p" {
+            SwitchToMode "normal"
+            Run "agent-draw" "--last" {
+                background true
+            }
+        }
         bind "q" { Quit; }
         bind "r" { SwitchToMode "resize"; }
         bind "s" { NewPane "down"; SwitchToMode "normal"; }

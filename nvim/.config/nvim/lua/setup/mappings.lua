@@ -3,10 +3,12 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 vim.keymap.set("n", "\\", [[m'O<esc>0d$`']], { noremap = true })
-vim.keymap.set("n", "<CR>", [[m'o<esc>0d$`']], { noremap = true })
+vim.keymap.set("n", "<CR>", function()
+	if vim.bo.buftype ~= "" then return "<CR>" end
+	return [[m'o<esc>0d$`']]
+end, { expr = true })
 
 vim.keymap.set("n", "<leader>dd", [[<cmd>%s/\s\+$//e<cr>]], { silent = true })
-vim.keymap.set("n", "<leader>c", function() vim.cmd.colorscheme(vim.g.colors_name) end, { desc = "Reload colorscheme" })
 
 for _, motion in ipairs({ "w", "W", "e", "E" }) do
 	vim.keymap.set({ "n", "o" }, motion, function()

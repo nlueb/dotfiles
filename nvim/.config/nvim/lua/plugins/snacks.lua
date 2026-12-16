@@ -8,6 +8,11 @@ return {
 		-- refer to the configuration section below
 		bigfile = { enabled = true },
 		dashboard = {
+			preset = {
+				pick = function(cmd, opts)
+					require("fzf-lua")[cmd](opts)
+				end,
+			},
 			sections = {
 				{
 					section = "terminal",
@@ -47,7 +52,7 @@ return {
 			},
 			refresh = 50, -- refresh at most every 50ms
 		},
-		-- picker = {},
+		picker = { ui_select = true },
 		-- terminal = {},
 	},
 }

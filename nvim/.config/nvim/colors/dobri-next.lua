@@ -27,7 +27,7 @@ local c = {
     red = '#F78787',
     bright_red = '#F44747',
 
-    dark_blue = '#14344B',
+    dark_blue = '#0E2435',
     brown = '#523D14',
     light_brown = '#E0C285',
 }
@@ -37,9 +37,9 @@ local gutter = c.bg
 local hl = {
     -- Editor
     Normal = { fg = c.fg, bg = c.bg },
-    NormalFloat = { fg = c.fg, bg = c.g2 },
-    FloatBorder = { fg = c.g4, bg = c.g2 },
-    FloatTitle = { fg = c.g8, bg = c.g2, bold = true },
+    NormalFloat = { fg = c.fg, bg = c.bg },
+    FloatBorder = { fg = c.g4, bg = c.bg },
+    FloatTitle = { fg = c.g8, bg = c.bg, bold = true },
     Pmenu = { fg = c.g8, bg = c.g2 },
     PmenuSel = { fg = c.yellow, bg = c.g3 },
     PmenuSbar = { bg = c.g2 },
