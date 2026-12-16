@@ -62,7 +62,13 @@ in
   ];
 
   programs.zsh = {
-    shellAliases.cdr = ''cd "$(git rev-parse --show-toplevel)"'';
+    shellAliases = {
+      ga = "git add";
+      gc = "git commit";
+      gs = "git status";
+      cdr = ''cd "$(git rev-parse --show-toplevel)"'';
+    };
+
     initContent = lib.mkAfter ''
       source "${dotfiles}/modules/git/functions.zsh"
     '';

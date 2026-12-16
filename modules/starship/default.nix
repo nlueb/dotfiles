@@ -1,9 +1,13 @@
 { link, pkgs, ... }:
 {
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
   xdg.configFile."starship.toml".source = link "modules/starship/starship.toml";
 
   home.packages = [
-    pkgs.starship
     (pkgs.writeShellApplication {
       name = "print-working-git-project";
       runtimeInputs = [ pkgs.git ];

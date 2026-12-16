@@ -5,10 +5,12 @@ in
 {
   imports = [
     ./agents.nix
+    ./atuin.nix
     ./cli.nix
     ./development.nix
     ./direnv
     ./fonts.nix
+    ./fzf.nix
     ./ghostty
     ./git
     ./nvim

@@ -10,6 +10,9 @@
     pkgs.tree-sitter
   ];
 
-  home.sessionVariables.EDITOR = "nvim";
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    MANPAGER = "nvim +Man!";
+  };
   xdg.configFile.nvim.source = link "modules/nvim/config";
 }

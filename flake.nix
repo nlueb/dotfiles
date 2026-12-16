@@ -56,6 +56,7 @@
         ];
 
         programs.zsh.enable = true;
+        programs.zsh.enableGlobalCompInit = false;
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
       };

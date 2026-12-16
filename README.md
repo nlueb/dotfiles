@@ -44,8 +44,8 @@ resources to Git before rebuilding so the flake can see them.
 The shared `link` helper wraps `mkOutOfStoreSymlink`. For example,
 `~/.config/nvim` points to `~/dotfiles/modules/nvim/config`. Edit either
 path and reload the application. Ghostty, Zellij, Starship, Niri and the
-draw skill use the same mechanism. Zsh sources `modules/zsh/zshrc` and
-`modules/git/functions.zsh` directly.
+draw skill use the same mechanism. Home Manager generates the Zsh configuration
+and loads `modules/git/functions.zsh` directly from the checkout.
 
 Changes to Nix modules or scripts packaged by Nix require a rebuild.
 Keep local SSH settings in `~/.ssh/config.local` and keys outside this repository.
